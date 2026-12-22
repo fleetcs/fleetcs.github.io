@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'" />
+    <title>fleet·cs</title>
+  </head>
+  <body>
+    <p id="msg">Volviendo a fleet·cs…</p>
+    <script>
+      // Vuelta de Tesla: pasa al panel solo los datos de OAuth. El destino es fijo a propósito.
+      const PANEL = 'https://vtc-dashboard.homelab-polca.duckdns.org/api/tesla/callback';
+      const from = new URLSearchParams(location.search);
+      const to = new URLSearchParams();
+      for (const k of ['code', 'state', 'error']) if (from.has(k)) to.set(k, from.get(k));
+      if (to.has('code') || to.has('error')) location.replace(PANEL + '?' + to);
+      else document.getElementById('msg').textContent = 'Esta página solo se usa al conectar una cuenta de Tesla.';
+    </script>
+  </body>
+</html>
